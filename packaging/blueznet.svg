@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5fd4"/>
+      <stop offset="1" stop-color="#0a2f7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <!-- Bluetooth rune -->
+  <path d="M55 30 L84 52 L64 68 L84 84 L55 106 L55 68 L40 80 M55 68 L40 56 M55 30 L55 68"
+        fill="none" stroke="#ffffff" stroke-width="7"
+        stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BluezNet
+GenericName=Bluetooth Manager
+Comment=Manage Bluetooth devices via BlueZ
+Exec=blueznet-gui
+Icon=blueznet
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=bluetooth;bluez;pair;connect;devices;
+StartupNotify=true

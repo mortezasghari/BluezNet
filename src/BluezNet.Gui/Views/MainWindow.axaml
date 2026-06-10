@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BluezNet.Gui.ViewModels"
+        x:Class="BluezNet.Gui.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="BluezNet — Bluetooth Manager"
+        Width="720" Height="560"
+        MinWidth="560" MinHeight="380">
+
+    <DockPanel Margin="12">
+
+        <!-- Adapter status / global actions -->
+        <Border DockPanel.Dock="Top" Padding="12" CornerRadius="8"
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto">
+                <Ellipse Grid.Row="0" Grid.Column="0" Width="12" Height="12"
+                         VerticalAlignment="Center" Margin="0,0,10,0"
+                         Fill="{Binding IsPowered, Converter={x:Static vm:BoolBrushes.PoweredBrush}}" />
+
+                <TextBlock Grid.Row="0" Grid.Column="1" FontSize="16" FontWeight="SemiBold"
+                           Text="{Binding AdapterName}" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="1" Grid.Column="1"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           Text="{Binding AdapterAddress}" />
+
+                <Button Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" MinWidth="100" Margin="6,0"
+                        VerticalAlignment="Center"
+                        Content="{Binding PowerButtonText}" Command="{Binding TogglePowerCommand}" />
+                <Button Grid.Row="0" Grid.Column="3" Grid.RowSpan="2" MinWidth="100"
+                        VerticalAlignment="Center" Classes="accent"
+                        Content="{Binding ScanButtonText}" Command="{Binding ToggleScanCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Padding="8,6" Margin="0,8,0,0">
+            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+        </Border>
+
+        <!-- Device list -->
+        <ListBox Margin="0,12,0,0" ItemsSource="{Binding Devices}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:DeviceViewModel">
+                    <Grid ColumnDefinitions="*,Auto" Margin="4">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" />
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="{Binding Address}"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                                <TextBlock Text="{Binding RssiText}"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                                <TextBlock Text="{Binding StateText}"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                                    VerticalAlignment="Center">
+                            <Button Content="Connect" Command="{Binding ConnectCommand}" />
+                            <Button Content="Disconnect" Command="{Binding DisconnectCommand}" />
+                            <Button Content="Pair" Command="{Binding PairCommand}" />
+                            <Button Content="{Binding TrustLabel}" Command="{Binding TrustCommand}" />
+                            <Button Content="Remove" Command="{Binding RemoveCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </DockPanel>
+</Window>

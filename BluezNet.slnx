@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BluezNet.Cli/BluezNet.Cli.csproj" />
+    <Project Path="src/BluezNet.Core/BluezNet.Core.csproj" />
+    <Project Path="src/BluezNet.Gui/BluezNet.Gui.csproj" />
+  </Folder>
+</Solution>
